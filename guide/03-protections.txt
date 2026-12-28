@@ -1,0 +1,4 @@
+sudo sysctl kernel.panic=10 kernel.panic_on_oops=1 kernel.hardlockup_panic=1 kernel.softlockup_panic=1
+sudo mkdir -p /run/systemd/journald.conf.d
+printf '[Journal]\nSyncIntervalSec=1s\n' | sudo tee /run/systemd/journald.conf.d/sync.conf
+sudo systemctl restart systemd-journald

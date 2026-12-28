@@ -1,0 +1,6 @@
+for c in 0 2 4 6 8 10 12 14; do
+  taskset -c $c,$((c+1)) stress-ng --cpu 2 --cpu-method all --verify --timeout 120s || echo "core $((c/2)) FAILED"
+  taskset -c $c,$((c+1)) stress-ng --matrix 2 --verify --timeout 60s || echo "core $((c/2)) FAILED"
+done
+stress-ng --cpu 16 --cpu-method all --verify --timeout 300s
+sudo dmesg | grep -iE 'mce|machine check|hardware error'

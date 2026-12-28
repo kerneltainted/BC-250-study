@@ -1,0 +1,3 @@
+for h in /sys/class/hwmon/hwmon*; do
+  [ "$(cat $h/name)" = amdgpu ] && grep -H . $h/freq1_input $h/in0_input $h/in1_input $h/power1_input $h/temp1_input
+done

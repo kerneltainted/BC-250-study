@@ -1,0 +1,3 @@
+for c in /sys/devices/system/cpu/cpu[0-9]*; do
+  [ -d $c/cpufreq ] && [ -d $c/cpuidle ] || echo "missing: ${c##*/}"
+done

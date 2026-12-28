@@ -1,0 +1,5 @@
+sudo mkdir -p /etc/initcpio/acpi_override
+sudo cp SSDT-*.aml /etc/initcpio/acpi_override/
+sudo sed -i '/^HOOKS=/ { /acpi_override/q; s/microcode/& acpi_override/; q }' /etc/mkinitcpio.conf
+sudo mkinitcpio -P
+sudo reboot

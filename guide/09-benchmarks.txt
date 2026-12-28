@@ -1,0 +1,6 @@
+cmake -B build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release && cmake --build build --target llama-bench -j6
+vkpeak 0
+llama-bench -m llama-2-7b.Q4_0.gguf -p 512 -n 128 -ngl 99 -r 5
+stress-ng --cpu 16 --cpu-method matrixprod --verify --metrics-brief --timeout 20s
+7zz b -mmt16
+vkmark --winsys headless -s 1920x1080

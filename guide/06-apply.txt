@@ -1,0 +1,6 @@
+sudo systemctl stop cyan-skillfish-governor-smu
+sudo ./bc250-cu-live-manager.sh --yes enable all      # 24 -> 40 compute units
+sudo ./bc250-cu-live-manager.sh status                # must report 40/40 active and routed
+bc250-apply --apply cpu.conf                          # asks for root by itself
+sudo systemd-run --unit=bc250-tuned --collect \
+     "$(command -v cyan-skillfish-governor-smu)" "$PWD/gpu.toml"

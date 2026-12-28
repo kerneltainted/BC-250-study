@@ -1,0 +1,3 @@
+sudo systemctl stop cyan-skillfish-governor-smu
+sudo python3 bc250-unlock-cores.py        # add -f only for a mask other than 0x77, at your own risk
+sudo reboot                               # a warm reboot, not a power-off

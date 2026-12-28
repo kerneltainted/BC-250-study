@@ -1,0 +1,3 @@
+sudo systemctl stop bc250-tuned
+sudo ./bc250-cu-live-manager.sh --yes stock-dispatch
+sudo systemctl start cyan-skillfish-governor-smu
