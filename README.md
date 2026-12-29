@@ -52,4 +52,4 @@ One board is not a population. If you replicate a configuration, open an issue w
 
 The community tools are separate projects and are not included: [GPU governor](https://github.com/filippor/cyan-skillfish-governor), [CU manager](https://github.com/WinnieLV/bc250-cu-live-manager), [SMU overclock](https://github.com/bc250-collective/bc250_smu_oc), [core unlock](https://github.com/rw-r-r-0644/bc250-core-unlock), [ACPI tables](https://github.com/bc250-collective/bc250-acpi-fix).
 
-The harness, the analysis and the text were written with Claude, an AI model by Anthropic.
+The harness, the analysis and the text were written with Claude.
